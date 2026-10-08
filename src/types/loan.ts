@@ -1,4 +1,4 @@
-class Loan {
+export class Loan {
   loan_id: string;
   ead: number;
   pd: number;
