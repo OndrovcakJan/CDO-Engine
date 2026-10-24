@@ -1,8 +1,44 @@
-import type { Loan } from "./loan.ts";
-import { LogNormal } from "../math/ead-lognormal.js";
-import { randomNum } from "../math/random-num-range.js";
-import { LoanRatingConfig, RatingConfig } from "../config/loan-rating-config.js";
+import { Loan } from "./loan.js";
+import { LogNormalEad } from "../math/ead-lognormal.js";
+import { randomUniform } from "../math/random-num-range.js";
+import { LoanRatingConfig } from "../config/loan-rating-config.js";
+import type { RatingConfig } from "../config/loan-rating-config.js";
 
 const loans: Loan[] = [];
 
-class Portfolio {}
+export class Portfolio {
+  static generatePortfolio(config: RatingConfig[] = LoanRatingConfig): Loan[] {
+    const portfolio: Loan[] = [];
+    let idCounter = 1;
+
+    for (const entry of config) {
+      for (let i = 0; i < entry.count; i++) {
+        const loanId = `LOAN_${entry.rating}_${String(idCounter++).padStart(4, "0")}`;
+
+        const ead = LogNormalEad(entry.medianEad, 0.25);
+
+        const pd = randomUniform(entry.pdRange[0], entry.pdRange[1]);
+        const recovery_rate = randomUniform(entry.rrRange[0], entry.rrRange[1]);
+
+        const maturity = 1.0;
+        const interest_rate = 0.05;
+        const correlation_factor = 0.15;
+
+        const loan = new Loan(
+          loanId,
+          ead,
+          pd,
+          recovery_rate,
+          maturity,
+          interest_rate,
+          correlation_factor,
+          entry.rating,
+        );
+
+        portfolio.push(loan);
+      }
+    }
+
+    return portfolio;
+  }
+}
