@@ -4,8 +4,10 @@ const portfolio = Portfolio.generatePortfolio();
 
 console.log(`Vygenerováno úvěrů: ${portfolio.length}`);
 
-const sampleLoan = portfolio[0];
-console.log("Ukázka úvěru:", {
+const n = 816;
+
+const sampleLoan = portfolio[n];
+console.log(`Ukázka úvěru ${n + 1}:`, {
   id: sampleLoan?.loan_id,
   rating: sampleLoan?.rating,
   ead: sampleLoan?.ead,
@@ -13,3 +15,5 @@ console.log("Ukázka úvěru:", {
   lgd: sampleLoan?.lgd,
   expectedLoss: sampleLoan?.expected_loss,
 });
+
+//run: npx tsx main.ts
