@@ -2,9 +2,13 @@ import { Portfolio } from "./types/portfolio.js";
 
 const portfolio = Portfolio.generatePortfolio();
 
-console.log(`Vygenerováno úvěrů: ${portfolio.length}`);
+const totalExpectedLoss = portfolio.reduce((sum, loan) => {
+  return sum + loan.ead * loan.pd * loan.lgd;
+}, 0);
 
 const n = 816;
+
+console.log(`Vygenerováno úvěrů: ${portfolio.length}`);
 
 const sampleLoan = portfolio[n];
 console.log(`Ukázka úvěru ${n + 1}:`, {
@@ -16,4 +20,5 @@ console.log(`Ukázka úvěru ${n + 1}:`, {
   expectedLoss: sampleLoan?.expected_loss,
 });
 
+console.log(`expected loss portfolia: ${totalExpectedLoss}`);
 //run: npx tsx main.ts
