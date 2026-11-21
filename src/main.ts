@@ -6,7 +6,13 @@ const totalExpectedLoss = portfolio.reduce((sum, loan) => {
   return sum + loan.ead * loan.pd * loan.lgd;
 }, 0);
 
-const n = 816;
+const totalEad = portfolio.reduce((sum, loan) => {
+  return sum + loan.ead;
+}, 0);
+
+const totalEadFormated: string = new Intl.NumberFormat('de-CH').format(totalEad);
+
+const n = 21;
 
 console.log(`Vygenerováno úvěrů: ${portfolio.length}`);
 
@@ -21,4 +27,5 @@ console.log(`Ukázka úvěru ${n + 1}:`, {
 });
 
 console.log(`expected loss portfolia: ${totalExpectedLoss}`);
-//run: npx tsx main.ts
+console.log(`total ead of portfolio: ${totalEadFormated}`);
+//run /src: npx tsx main.ts
