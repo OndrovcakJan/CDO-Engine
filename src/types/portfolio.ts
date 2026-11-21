@@ -3,6 +3,7 @@ import { LogNormalEad } from "../math/ead-lognormal.js";
 import { randomUniform } from "../math/random-num-range.js";
 import { LoanRatingConfig } from "../config/loan-rating-config.js";
 import type { RatingConfig } from "../config/loan-rating-config.js";
+import { RandomNormal } from "../math/box-muller-transform.js";
 
 const loans: Loan[] = [];
 
@@ -20,6 +21,8 @@ export class Portfolio {
         const pd = randomUniform(entry.pdRange[0], entry.pdRange[1]);
         const recovery_rate = randomUniform(entry.rrRange[0], entry.rrRange[1]);
 
+        const idiosyncratic_shock = RandomNormal();
+
         const maturity = 1.0;
         const interest_rate = 0.05;
         const correlation_factor = 0.15;
@@ -33,6 +36,7 @@ export class Portfolio {
           interest_rate,
           correlation_factor,
           entry.rating,
+          idiosyncratic_shock,
         );
 
         portfolio.push(loan);

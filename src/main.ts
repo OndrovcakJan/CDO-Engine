@@ -10,7 +10,9 @@ const totalEad = portfolio.reduce((sum, loan) => {
   return sum + loan.ead;
 }, 0);
 
-const totalEadFormated: string = new Intl.NumberFormat('de-CH').format(totalEad);
+const totalEadFormated: string = new Intl.NumberFormat("de-CH").format(
+  totalEad,
+);
 
 const n = 21;
 
@@ -24,6 +26,7 @@ console.log(`Ukázka úvěru ${n + 1}:`, {
   pd: sampleLoan?.pd,
   lgd: sampleLoan?.lgd,
   expectedLoss: sampleLoan?.expected_loss,
+  idiosyncratic_shock: sampleLoan?.idiosyncratic_shock,
 });
 
 console.log(`expected loss portfolia: ${totalExpectedLoss}`);

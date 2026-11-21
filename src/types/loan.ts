@@ -7,6 +7,7 @@ export class Loan {
   interest_rate: number = 0.05;
   correlation_factor: number = 0.0;
   rating: string;
+  idiosyncratic_shock: number;
 
   constructor(
     loan_id: string,
@@ -17,6 +18,7 @@ export class Loan {
     interest_rate: number,
     correlation_factor: number,
     rating: string,
+    idiosyncratic_shock: number,
   ) {
     this.loan_id = loan_id;
     this.ead = ead;
@@ -26,6 +28,7 @@ export class Loan {
     this.interest_rate = interest_rate;
     this.correlation_factor = correlation_factor;
     this.rating = rating;
+    this.idiosyncratic_shock = idiosyncratic_shock;
   }
 
   get lgd() {
