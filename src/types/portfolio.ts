@@ -21,11 +21,16 @@ export class Portfolio {
         const maturity = 1.0;
         const interest_rate = 0.05;
         let defaulted = false;
+        const j = 0;
+        let Loss = 0;
+
         //const correlation_factor = 0.15;
 
         const ead = LogNormalEad(entry.medianEad, 0.25);
         const pd = randomUniform(entry.pdRange[0], entry.pdRange[1]);
         const recovery_rate = randomUniform(entry.rrRange[0], entry.rrRange[1]);
+
+        let lgd = 1.0 - recovery_rate;
 
         const idiosyncratic_shock = RandomNormal();
         const economyZ = RandomNormal();
@@ -36,7 +41,11 @@ export class Portfolio {
 
         let default_threshold = inverseNormalCDF(pd);
 
-        if (latent_variableX < default_threshold) defaulted = true;
+        if (latent_variableX < default_threshold) {
+          defaulted = true;
+
+          Loss = ead * lgd;
+        }
 
         const loan = new Loan(
           loanId,
@@ -50,6 +59,7 @@ export class Portfolio {
           idiosyncratic_shock,
           latent_variableX,
           defaulted,
+          Loss,
         );
 
         portfolio.push(loan);
