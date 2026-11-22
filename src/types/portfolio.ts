@@ -4,6 +4,7 @@ import { randomUniform } from "../math/random-num-range.js";
 import { LoanRatingConfig } from "../config/loan-rating-config.js";
 import type { RatingConfig } from "../config/loan-rating-config.js";
 import { RandomNormal } from "../math/box-muller-transform.js";
+import { correlation_factor } from "../math/constants.js";
 
 const loans: Loan[] = [];
 
@@ -18,7 +19,7 @@ export class Portfolio {
 
         const maturity = 1.0;
         const interest_rate = 0.05;
-        const correlation_factor = 0.15;
+        //const correlation_factor = 0.15;
 
         const ead = LogNormalEad(entry.medianEad, 0.25);
         const pd = randomUniform(entry.pdRange[0], entry.pdRange[1]);

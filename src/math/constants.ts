@@ -1,26 +1,28 @@
-//numerical constanst for Acklam aproximation
+//numerical constanst for Acklam approximation
 
-const a1 = -39.69683028665376;
-const a2 = 220.9460984245205;
-const a3 = -275.9285104469687;
-const a4 = 138.357751867269;
-const a5 = -30.66479806614716;
-const a6 = 2.506628277459239;
+export const a1 = -39.69683028665376;
+export const a2 = 220.9460984245205;
+export const a3 = -275.9285104469687;
+export const a4 = 138.357751867269;
+export const a5 = -30.66479806614716;
+export const a6 = 2.506628277459239;
 
-const b1 = -54.47609879822406;
-const b2 = 161.5858368580409;
-const b3 = -155.6989798598866;
-const b4 = 66.80131188771972;
-const b5 = -13.28068155288572;
+export const b1 = -54.47609879822406;
+export const b2 = 161.5858368580409;
+export const b3 = -155.6989798598866;
+export const b4 = 66.80131188771972;
+export const b5 = -13.28068155288572;
 
-const c1 = -0.007784894002430293;
-const c2 = -0.3223964580411365;
-const c3 = -2.400758277161838;
-const c4 = -2.549732539343734;
-const c5 = 4.374664141464968;
-const c6 = 2.938163982698783;
+export const c1 = -0.007784894002430293;
+export const c2 = -0.3223964580411365;
+export const c3 = -2.400758277161838;
+export const c4 = -2.549732539343734;
+export const c5 = 4.374664141464968;
+export const c6 = 2.938163982698783;
 
-const d1 = 0.007784695709041462;
-const d2 = 0.3224671290700398;
-const d3 = 2.445134137142996;
-const d4 = 3.754408661907416;
+export const d1 = 0.007784695709041462;
+export const d2 = 0.3224671290700398;
+export const d3 = 2.445134137142996;
+export const d4 = 3.754408661907416;
+
+export const correlation_factor = 0.15;
