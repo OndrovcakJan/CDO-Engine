@@ -16,16 +16,20 @@ export class Portfolio {
       for (let i = 0; i < entry.count; i++) {
         const loanId = `LOAN_${entry.rating}_${String(idCounter++).padStart(4, "0")}`;
 
-        const ead = LogNormalEad(entry.medianEad, 0.25);
+        const maturity = 1.0;
+        const interest_rate = 0.05;
+        const correlation_factor = 0.15;
 
+        const ead = LogNormalEad(entry.medianEad, 0.25);
         const pd = randomUniform(entry.pdRange[0], entry.pdRange[1]);
         const recovery_rate = randomUniform(entry.rrRange[0], entry.rrRange[1]);
 
         const idiosyncratic_shock = RandomNormal();
+        const economyZ = RandomNormal();
 
-        const maturity = 1.0;
-        const interest_rate = 0.05;
-        const correlation_factor = 0.15;
+        let latent_variableX =
+          Math.sqrt(correlation_factor) * economyZ +
+          Math.sqrt(1 - correlation_factor) * idiosyncratic_shock;
 
         const loan = new Loan(
           loanId,
@@ -37,6 +41,7 @@ export class Portfolio {
           correlation_factor,
           entry.rating,
           idiosyncratic_shock,
+          latent_variableX,
         );
 
         portfolio.push(loan);
