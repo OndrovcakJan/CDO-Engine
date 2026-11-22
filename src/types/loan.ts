@@ -9,6 +9,7 @@ export class Loan {
   rating: string;
   idiosyncratic_shock: number;
   latent_variableX: number;
+  defaulted: boolean = false;
 
   constructor(
     loan_id: string,
@@ -21,6 +22,7 @@ export class Loan {
     rating: string,
     idiosyncratic_shock: number,
     latent_variableX: number,
+    defaulted: boolean,
   ) {
     this.loan_id = loan_id;
     this.ead = ead;
@@ -32,6 +34,7 @@ export class Loan {
     this.rating = rating;
     this.idiosyncratic_shock = idiosyncratic_shock;
     this.latent_variableX = latent_variableX;
+    this.defaulted = defaulted;
   }
 
   get lgd() {

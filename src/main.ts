@@ -28,6 +28,7 @@ console.log(`Ukázka úvěru ${n + 1}:`, {
   expectedLoss: sampleLoan?.expected_loss,
   idiosyncratic_shock: sampleLoan?.idiosyncratic_shock,
   latent_variableX: sampleLoan?.latent_variableX,
+  defaulted: sampleLoan?.defaulted,
 });
 
 console.log(`expected loss portfolia: ${totalExpectedLoss}`);

@@ -22,9 +22,7 @@ import {
   d4,
 } from "./constants.js";
 
-import { correlation_factor } from "./constants.js";
-
-export function inverseNormalCDF(p = correlation_factor): number {
+export function inverseNormalCDF(p: number): number {
   if (p <= 0 || p >= 1 || Number.isNaN(p)) {
     throw new RangeError("Parametr p musí být v otevřeném intervalu (0, 1).");
   }

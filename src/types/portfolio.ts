@@ -5,6 +5,7 @@ import { LoanRatingConfig } from "../config/loan-rating-config.js";
 import type { RatingConfig } from "../config/loan-rating-config.js";
 import { RandomNormal } from "../math/box-muller-transform.js";
 import { correlation_factor } from "../math/constants.js";
+import { inverseNormalCDF } from "../math/acklams-approximation.js";
 
 const loans: Loan[] = [];
 
@@ -19,6 +20,7 @@ export class Portfolio {
 
         const maturity = 1.0;
         const interest_rate = 0.05;
+        let defaulted = false;
         //const correlation_factor = 0.15;
 
         const ead = LogNormalEad(entry.medianEad, 0.25);
@@ -32,6 +34,10 @@ export class Portfolio {
           Math.sqrt(correlation_factor) * economyZ +
           Math.sqrt(1 - correlation_factor) * idiosyncratic_shock;
 
+        let default_threshold = inverseNormalCDF(pd);
+
+        if (latent_variableX < default_threshold) defaulted = true;
+
         const loan = new Loan(
           loanId,
           ead,
@@ -43,6 +49,7 @@ export class Portfolio {
           entry.rating,
           idiosyncratic_shock,
           latent_variableX,
+          defaulted,
         );
 
         portfolio.push(loan);
