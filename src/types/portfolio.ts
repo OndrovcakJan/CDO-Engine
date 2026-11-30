@@ -13,6 +13,7 @@ export class Portfolio {
   static generatePortfolio(config: RatingConfig[] = LoanRatingConfig): Loan[] {
     const portfolio: Loan[] = [];
     let idCounter = 1;
+    const economyZ = RandomNormal();
 
     for (const entry of config) {
       for (let i = 0; i < entry.count; i++) {
@@ -33,8 +34,8 @@ export class Portfolio {
         let lgd = 1.0 - recovery_rate;
 
         const idiosyncratic_shock = RandomNormal();
-        const economyZ = RandomNormal();
 
+        //one-factor gaussian copula
         let latent_variableX =
           Math.sqrt(correlation_factor) * economyZ +
           Math.sqrt(1 - correlation_factor) * idiosyncratic_shock;

@@ -14,6 +14,10 @@ const totalEadFormated: string = new Intl.NumberFormat("de-CH").format(
   totalEad,
 );
 
+const totalLoss = portfolio.reduce((sum, loan) => {
+  return sum + loan.loss;
+}, 0);
+
 const n = 990;
 
 console.log(`Vygenerováno úvěrů: ${portfolio.length}`);
@@ -34,5 +38,6 @@ console.log(`Ukázka úvěru ${n + 1}:`, {
 
 console.log(`expected loss portfolia: ${totalExpectedLoss}`);
 console.log(`total ead of portfolio: ${totalEadFormated}`);
+console.log(`total portfolio loss: ${totalLoss}`);
 
 //run /src: npx tsx main.ts
