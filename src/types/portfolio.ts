@@ -10,15 +10,22 @@ import { inverseNormalCDF } from "../math/acklams-approximation.js";
 const loans: Loan[] = [];
 
 export class Portfolio {
+  private static _lastEconomyZ: number | null = null;
+
+  static get lastEconomyZ(): number | null {
+    return this._lastEconomyZ;
+  }
+
   static generatePortfolio(config: RatingConfig[] = LoanRatingConfig): Loan[] {
     const portfolio: Loan[] = [];
     let idCounter = 1;
     const economyZ = RandomNormal();
+    //const economyZ = 3;
+    this._lastEconomyZ = economyZ;
 
     for (const entry of config) {
       for (let i = 0; i < entry.count; i++) {
         const loanId = `LOAN_${entry.rating}_${String(idCounter++).padStart(4, "0")}`;
-
         const maturity = 1.0;
         const interest_rate = 0.05;
         let defaulted = false;

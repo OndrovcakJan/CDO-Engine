@@ -55,7 +55,9 @@ console.log(`Ukázka úvěru ${n + 1}:`, {
 console.log(`expected loss portfolia: ${totalExpectedLossFormated}`);
 console.log(`total ead of portfolio: ${totalEadFormated}`);
 console.log(`total portfolio loss ($): ${totalLossFormated}`);
-console.log(`total portfolio loss (%): ${totalLoss / totalEad * 100}`);
+console.log(`total portfolio loss (%): ${(totalLoss / totalEad) * 100}`);
 console.log(`loans defaulted: ${defaulted_count}`);
 console.log(`average weighted pd (%): ${pd_eadweighted * 100}`);
+console.log(`economy: ${Portfolio.lastEconomyZ}`);
+
 //run /src: npx tsx main.ts
